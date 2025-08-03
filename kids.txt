@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>أحذية أطفال - ميزلان</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function addToCart(productName, price) {
+      const quantity = prompt("كمية الطلب:");
+      if (!quantity || isNaN(quantity) || quantity <= 0) {
+        alert("يرجى إدخال كمية صحيحة.");
+        return;
+      }
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name: productName, price: price, quantity: parseInt(quantity) });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("تمت إضافة المنتج إلى السلة ✅");
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="logo">ميزلان</div>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="men.html">رجالي</a>
+      <a href="women.html">نسائي</a>
+      <a href="cart.html">السلة</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>👟 أحذية الأطفال</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="kids1.jpg" alt="حذاء أطفال 1">
+        <h3>حذاء صيفي أطفال</h3>
+        <p>20$</p>
+        <button onclick="addToCart('حذاء صيفي أطفال', 20)">أضف إلى السلة</button>
+      </div>
+      <div class="product">
+        <img src="kids2.jpg" alt="حذاء أطفال 2">
+        <h3>حذاء رياضي أطفال</h3>
+        <p>22$</p>
+        <button onclick="addToCart('حذاء رياضي أطفال', 22)">أضف إلى السلة</button>
+      </div>
+      <div class="product">
+        <img src="kids3.jpg" alt="حذاء أطفال 3">
+        <h3>حذاء شتوي أطفال</h3>
+        <p>26$</p>
+        <button onclick="addToCart('حذاء شتوي أطفال', 26)">أضف إلى السلة</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
